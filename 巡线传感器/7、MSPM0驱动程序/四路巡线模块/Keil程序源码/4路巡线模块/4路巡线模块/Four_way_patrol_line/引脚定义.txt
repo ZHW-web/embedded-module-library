@@ -1,0 +1,13 @@
+此案例使用的是四路巡线模块
+
+四路巡线模块接法：
+VCC：3.3V-5V
+1X：PA24
+2X：PA25
+3X：PA26
+4X：PA27
+GND：GND
+
+串口 (type-c的口)：
+RX:PA11 接电脑TX
+TX:PA10 接电脑RX

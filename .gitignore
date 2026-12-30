@@ -1,0 +1,19 @@
+# Keil 编译产物 / 临时文件
+OBJ/
+OUT/
+Objects/
+Listings/
+*.uvguix.*
+*.log
+*.bak
+*.o
+*.crf
+*.axf
+*.map
+*.hex
+*.bin
+*.lst
+__pycache__/
+Thumbs.db
+desktop.ini
+*.uvgui.*

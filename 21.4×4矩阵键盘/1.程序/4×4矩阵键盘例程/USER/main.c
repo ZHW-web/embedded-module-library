@@ -1,0 +1,62 @@
+#include "stm32f10x.h"
+#include "led.h"
+#include "usart.h"
+#include "delay.h"
+#include "oled.h"
+#include "button4_4.h"
+
+/*****************辰哥单片机设计******************
+											STM32
+ * 项目			:	4×4矩阵键盘实验                     
+ * 版本			: V1.0
+ * 日期			: 2024.9.5
+ * MCU			:	STM32F103C8T6
+ * 接口			:	参看button4_4.h										
+ * IP账号		:	辰哥单片机设计（同BILIBILI|抖音|快手|小红书|CSDN|公众号|视频号等）
+ * 作者			:	辰哥 
+ * 工作室		: 异方辰电子工作室
+ * 讲解视频	:	https://www.bilibili.com/video/BV1fbpgeVEDJ/?share_source=copy_web
+ * 官方网站	:	www.yfcdz.cn
+
+**********************BEGIN***********************/
+
+u16 value;
+
+int main(void)
+{ 
+	
+  SystemInit();//配置系统时钟为72M	
+	delay_init(72);
+	LED_Init();
+	LED_On();
+	Button4_4_Init();
+	
+	OLED_Init();
+	delay_ms(1000);
+	
+	OLED_Clear();
+	//显示“按键:”
+	OLED_ShowChinese(0,0,0,16,1);
+	OLED_ShowChinese(16,0,1,16,1);
+	OLED_ShowChar(40,0,':',16,1);
+	
+
+  while (1)
+  {
+		
+		value = Button4_4_Scan();
+		if(value!=0)
+		{
+			OLED_ShowNum(60,0,value,2,16,1);
+			LED_Toggle();
+			delay_ms(500);
+		}
+		else
+			OLED_ShowString(60,0,"    ",16,1);
+  }
+}
+
+
+
+
+
